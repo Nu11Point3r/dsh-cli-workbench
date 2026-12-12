@@ -39,6 +39,7 @@ describe('package icon', () => {
 
   it('is published with the package', () => {
     const { files } = readManifest()
-    expect(files).toContain(relative(root, resolve(root, declaredIcon())))
+    // `files` entries are always written with forward slashes, but `relative` uses the platform separator.
+    expect(files).toContain(relative(root, resolve(root, declaredIcon())).replaceAll('\\', '/'))
   })
 })
