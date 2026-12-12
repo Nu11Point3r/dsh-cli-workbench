@@ -1,0 +1,19 @@
+# Each entry under `agents` becomes a provider named `cli-<id>`, which adds the CLI to
+# the composer's switcher and the model menu.
+#
+# `command` is a program the user already has, on PATH or as a full path: the plugin starts
+# nothing it has to fetch. Neither CLI speaks ACP on its own, so both run their ACP adapter
+# (`claude-agent-acp`, `codex-acp`), which calls the CLI that is already logged in.
+- insert:
+    - id: cli-workbench
+      name: dsh-cli-workbench
+      config:
+        agents:
+          - id: claude
+            name: Claude Code
+            command: claude-agent-acp
+            args: []
+          - id: codex
+            name: Codex CLI
+            command: codex-acp
+            args: []

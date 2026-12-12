@@ -1,0 +1,10 @@
+node_modules/
+lib/
+coverage/
+reports/
+.stryker-tmp/
+.cli-workbench
+docs/*
+!docs/release-notes/
+!docs/release-notes/**
+.claude/scheduled_tasks.lock
